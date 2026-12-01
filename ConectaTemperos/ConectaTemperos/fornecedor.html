@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro de Fornecedor - Conecta Temperos</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Conecta Temperos</div>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="favoritos.html">Favoritos</a>
+            <a href="fornecedor.html">Seja fornecedor</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="titulo-catalogo">
+            <h1>Cadastro de Fornecedor</h1>
+            <p>Divulgue seus temperos e encontre novos compradores.</p>
+        </section>
+
+        <!-- CADASTRO DO FORNECEDOR -->
+        <section id="cadastro-fornecedor">
+
+            <form id="form-fornecedor">
+
+                <p>
+                    <label for="nome-fornecedor">Nome do fornecedor:</label>
+                    <input type="text" id="nome-fornecedor" required>
+                </p>
+
+                <p>
+                    <label for="empresa">Nome da empresa:</label>
+                    <input type="text" id="empresa" required>
+                </p>
+
+                <p>
+                    <label for="cidade">Cidade:</label>
+                    <input type="text" id="cidade" required>
+                </p>
+
+                <p>
+                    <label for="whatsapp-fornecedor">WhatsApp:</label>
+                    <input type="tel" id="whatsapp-fornecedor" required>
+                </p>
+
+                <button type="submit">Continuar para cadastrar produtos</button>
+
+            </form>
+
+        </section>
+
+        <!-- CADASTRO DE PRODUTOS -->
+        <section id="cadastro-produtos" style="display: none;">
+
+            <div class="titulo-catalogo">
+                <h1>Cadastrar temperos</h1>
+                <p>Adicione os produtos que deseja divulgar.</p>
+            </div>
+
+            <div id="formulario-produtos">
+
+                <form id="form-produto-fornecedor">
+
+                    <p>
+                        <label for="nome-tempero">Nome do tempero:</label>
+                        <input type="text" id="nome-tempero" required>
+                    </p>
+
+                    <p>
+                        <label for="categoria-tempero">Categoria:</label>
+
+                        <select id="categoria-tempero" required>
+                            <option value="">Selecione uma categoria</option>
+                            <option value="ervas">Ervas</option>
+                            <option value="especiarias">Especiarias</option>
+                            <option value="pimentas">Pimentas</option>
+                            <option value="misturas">Misturas</option>
+                            <option value="temperos">Temperos</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="descricao-tempero">Descrição:</label>
+                        <textarea id="descricao-tempero" required></textarea>
+                    </p>
+
+                    <p>
+                        <label for="imagem-tempero">Imagem do tempero:</label>
+                        <input type="file" id="imagem-tempero" accept="image/*">
+                    </p>
+
+                    <p>
+                        <label for="preco-tempero">Preço por kg:</label>
+                        <input type="number" id="preco-tempero" min="0.01" step="0.01" required>
+                    </p>
+
+                    <button type="submit">Adicionar produto</button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
