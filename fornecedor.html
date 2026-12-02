@@ -1,20 +1,28 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+    <!-- Configurações básicas da página -->
     <meta charset="UTF-8">
+    <!-- Faz a página se adaptar a diferentes tamanhos de tela -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Nome que aparece na aba do navegador -->
     <title>Cadastro de Fornecedor - Conecta Temperos</title>
 
+    <!-- Link css -->
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
+    <!-- Cabeçalho com o nome do projeto e o menu de navegação -->
     <header>
         <div class="logo">Conecta Temperos</div>
 
-        <nav>
+        <!-- Links para acessar as outras páginas -->
+        <nav aria-label="Menu principal">
             <a href="index.html">Início</a>
             <a href="catalogo.html">Catálogo</a>
             <a href="favoritos.html">Favoritos</a>
@@ -24,63 +32,77 @@
 
     <main>
 
+        <!-- Apresentação da área de cadastro de fornecedores -->
         <section class="titulo-catalogo">
             <h1>Cadastro de Fornecedor</h1>
             <p>Divulgue seus temperos e encontre novos compradores.</p>
         </section>
 
-        <!-- CADASTRO DO FORNECEDOR -->
-        <section id="cadastro-fornecedor">
+        <!-- Primeira parte: cadastro das informações do fornecedor -->
+        <section id="cadastro-fornecedor" aria-labelledby="titulo-dados-fornecedor">
+
+            <h2 id="titulo-dados-fornecedor">Seus dados</h2>
 
             <form id="form-fornecedor">
 
+                <!-- Campo para informar o nome de quem está cadastrando -->
                 <p>
                     <label for="nome-fornecedor">Nome do fornecedor:</label>
-                    <input type="text" id="nome-fornecedor" required>
+                    <input type="text" id="nome-fornecedor" name="nome-fornecedor" autocomplete="name" required>
                 </p>
 
+                <!-- Campo com o nome da empresa -->
                 <p>
                     <label for="empresa">Nome da empresa:</label>
-                    <input type="text" id="empresa" required>
+                    <input type="text" id="empresa" name="empresa" autocomplete="organization" required>
                 </p>
 
+                <!-- Campo para informar a cidade onde o fornecedor está localizado -->
                 <p>
                     <label for="cidade">Cidade:</label>
-                    <input type="text" id="cidade" required>
+                    <input type="text" id="cidade" name="cidade" autocomplete="address-level2" required>
                 </p>
 
+                <!-- Campo para informar o número de WhatsApp para contato -->
                 <p>
                     <label for="whatsapp-fornecedor">WhatsApp:</label>
-                    <input type="tel" id="whatsapp-fornecedor" required>
+                    <input type="tel" id="whatsapp-fornecedor" name="whatsapp-fornecedor"
+                        placeholder="(00) 00000-0000" autocomplete="tel" required>
                 </p>
 
+                <!-- Depois de preencher os dados, o fornecedor pode continuar -->
                 <button type="submit">Continuar para cadastrar produtos</button>
 
             </form>
 
         </section>
 
-        <!-- CADASTRO DE PRODUTOS -->
-        <section id="cadastro-produtos" style="display: none;">
+        <!-- Segunda parte: cadastro dos temperos oferecidos pelo fornecedor -->
+        <!-- Essa área começa escondida e aparece depois da primeira etapa -->
+        <section id="cadastro-produtos" style="display: none;"
+            aria-labelledby="titulo-cadastro-temperos" aria-live="polite">
 
             <div class="titulo-catalogo">
-                <h1>Cadastrar temperos</h1>
+                <h2 id="titulo-cadastro-temperos">Cadastrar temperos</h2>
                 <p>Adicione os produtos que deseja divulgar.</p>
             </div>
 
+            <!-- Área que reúne os campos para cadastrar cada produto -->
             <div id="formulario-produtos">
 
                 <form id="form-produto-fornecedor">
 
+                    <!-- Campo para informar o nome do tempero -->
                     <p>
                         <label for="nome-tempero">Nome do tempero:</label>
-                        <input type="text" id="nome-tempero" required>
+                        <input type="text" id="nome-tempero" name="nome-tempero" required>
                     </p>
 
+                    <!-- Lista para escolher em qual categoria o tempero se encaixa -->
                     <p>
                         <label for="categoria-tempero">Categoria:</label>
 
-                        <select id="categoria-tempero" required>
+                        <select id="categoria-tempero" name="categoria-tempero" required>
                             <option value="">Selecione uma categoria</option>
                             <option value="ervas">Ervas</option>
                             <option value="especiarias">Especiarias</option>
@@ -90,21 +112,26 @@
                         </select>
                     </p>
 
+                    <!-- Campo para explicar sobre o produto -->
                     <p>
                         <label for="descricao-tempero">Descrição:</label>
-                        <textarea id="descricao-tempero" required></textarea>
+                        <textarea id="descricao-tempero" name="descricao-tempero" required></textarea>
                     </p>
 
+                    <!-- Permite selecionar uma imagem para o tempero -->
                     <p>
                         <label for="imagem-tempero">Imagem do tempero:</label>
-                        <input type="file" id="imagem-tempero" accept="image/*">
+                        <input type="file" id="imagem-tempero" name="imagem-tempero" accept="image/*">
                     </p>
 
+                    <!-- Campo para informar o preço do produto por quilo -->
                     <p>
                         <label for="preco-tempero">Preço por kg:</label>
-                        <input type="number" id="preco-tempero" min="0.01" step="0.01" required>
+                        <input type="number" id="preco-tempero" name="preco-tempero"
+                            min="0.01" step="0.01" required>
                     </p>
 
+                    <!-- Salva o produto cadastrado pelo fornecedor -->
                     <button type="submit">Adicionar produto</button>
 
                 </form>
@@ -115,6 +142,7 @@
 
     </main>
 
+    <!-- Conecta o JavaScript, que controla os cadastros e os formulários -->
     <script src="js/script.js"></script>
 
 </body>
