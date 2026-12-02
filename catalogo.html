@@ -1,24 +1,30 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+    <!-- Configurações básicas da página -->
     <meta charset="UTF-8">
+    <!-- Permite que o catálogo se adapte a diferentes tamanhos de tela -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Título que aparece na aba do navegador -->
     <title>Catálogo - Conecta Temperos</title>
 
+    <!-- Link css-->
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <!-- Cabeçalho -->
+    <!-- Cabeçalho com o nome do projeto e os links para outras páginas -->
     <header>
         <div class="logo">
             Conecta Temperos
         </div>
 
-        <nav>
+        <!-- Menu de navegação do site -->
+        <nav aria-label="Menu principal">
             <a href="index.html">Início</a>
             <a href="catalogo.html">Catálogo</a>
             <a href="favoritos.html">Favoritos</a>
@@ -28,15 +34,16 @@
 
     <main>
 
-        <!-- Título do catálogo -->
+        <!-- Apresentação da página do catálogo -->
         <section class="titulo-catalogo">
             <h1>Nosso catálogo</h1>
             <p>Encontre os temperos que seu estabelecimento precisa.</p>
         </section>
 
-        <!-- Pesquisa e filtros -->
+        <!-- Área onde o visitante pode pesquisar e filtrar os produtos -->
         <section class="pesquisa">
 
+            <!-- Campo para digitar o nome do tempero que deseja encontrar -->
             <input
                 type="text"
                 id="pesquisa-produto"
@@ -44,6 +51,7 @@
                 aria-label="Pesquisar temperos"
             >
 
+            <!-- Opções para mostrar produtos de uma categoria específica -->
             <select id="filtro-categoria" aria-label="Filtrar por categoria">
                 <option value="">Todas as categorias</option>
                 <option value="ervas">Ervas</option>
@@ -55,13 +63,14 @@
 
         </section>
 
-        <!-- Produtos -->
+        <!-- Os produtos serão carregados e exibidos aqui pelo JavaScript -->
         <section class="catalogo-produtos">
-            <div id="lista-produtos"></div>
+            <div id="lista-produtos" aria-live="polite"></div>
         </section>
 
     </main>
 
+    <!-- Conecta o JavaScript, responsável pela pesquisa, filtros e exibição dos produtos -->
     <script src="js/script.js"></script>
 
 </body>
