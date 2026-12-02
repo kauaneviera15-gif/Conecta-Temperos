@@ -1,70 +1,97 @@
 
-/* CONFIGURAÇÕES GERAIS */
+/* Define a aparência básica de todas as páginas */
 body {
     margin: 0;
     font-family: Arial, sans-serif;
     background-color: #F5F3EC;
     color: #454D43;
+    font-size: 1rem;
 }
 
 /* CABEÇALHO */
+
+/* Organiza o nome do projeto e os links de navegação */
 header {
-    background-color: #879B83;
-    padding: 20px 40px;
+    background-color: #647B60;
+    padding: 20px;
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
 }
 
+/* Destaca o nome Conecta Temperos */
 .logo {
-    font-size: 24px;
+    font-size: 1.5rem;
     font-weight: bold;
     color: white;
+}
+
+/* Define a aparência dos links do menu */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin-left: 20px;
+    padding: 5px;
 }
 
+/* Destaca os links quando o visitante passa o mouse */
+nav a:hover {
+    text-decoration: underline;
+}
+
+
 /* PÁGINA INICIAL */
+
+/* Organiza a apresentação principal do site */
 .apresentacao {
     text-align: center;
-    padding: 80px 20px;
+    padding: 60px 20px;
 }
 
 .apresentacao h1 {
     max-width: 750px;
     margin: 0 auto 20px;
-    font-size: 36px;
+    font-size: 2rem;
     line-height: 1.3;
 }
 
 .apresentacao p {
     max-width: 650px;
     margin: 0 auto 30px;
-    font-size: 18px;
+    font-size: 1.125rem;
     line-height: 1.6;
 }
 
+/* Estiliza o link que leva ao catálogo */
 .apresentacao a {
     display: inline-block;
-    background-color: #879B83;
+    background-color: #647B60;
     color: white;
     text-decoration: none;
     padding: 12px 25px;
     border-radius: 5px;
 }
 
+/* Muda a cor do botão quando o visitante passa o mouse */
 .apresentacao a:hover {
-    background-color: #6F846B;
+    background-color: #50664D;
 }
 
+
 /* SEÇÃO COMO FUNCIONA */
+
+/* Centraliza o título e organiza as etapas */
 .como-funciona {
     text-align: center;
-    padding: 40px;
+    padding: 30px 20px;
 }
 
 .como-funciona h2,
@@ -72,53 +99,66 @@ nav a {
     margin-bottom: 30px;
 }
 
+/* Coloca as três etapas lado a lado */
 .etapas {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     gap: 25px;
     max-width: 1100px;
     margin: 0 auto;
 }
 
+/* Cada etapa fica dentro de um cartão */
 .etapa {
+    display: block;
     background-color: white;
     padding: 25px;
     border-radius: 8px;
     flex: 1;
+    text-decoration: none;
+    color: #454D43;
+    cursor: pointer;
     transition: transform 0.2s;
 }
 
+/* Move o cartão quando o mouse passa por cima */
 .etapa:hover {
-    transform: translateY(-5px);
+    transform: translateY(-3px);
 }
 
 .etapa h3 {
-    color: #879B83;
-    font-size: 20px;
+    color: #647B60;
+    font-size: 1.25rem;
 }
 
 .etapa p {
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.5;
 }
 
+
 /* TEMPEROS EM DESTAQUE */
+
+/* Organiza a seção dos produtos que aparecem na página inicial */
 .destaques {
-    padding: 40px 0 60px;
+    padding: 30px 0;
 }
 
 .destaques h2 {
     text-align: center;
-    font-size: 28px;
+    font-size: 1.75rem;
 }
 
+/* Distribui os cartões de produtos na página */
 .produtos {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     gap: 25px;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 20px 40px;
+    padding: 20px;
 }
 
 .produto {
@@ -127,8 +167,10 @@ nav a {
     border-radius: 8px;
     flex: 1;
     text-align: center;
+    box-sizing: border-box;
 }
 
+/* Ajusta as imagens dos produtos */
 .produto img {
     width: 100%;
     height: 180px;
@@ -136,6 +178,7 @@ nav a {
     border-radius: 5px;
 }
 
+/* Evita que as imagens ultrapassem os limites dos cartões em destaque */
 .destaques .produto {
     overflow: hidden;
 }
@@ -145,58 +188,73 @@ nav a {
 }
 
 .produto h3 {
-    color: #879B83;
-    font-size: 20px;
+    color: #647B60;
+    font-size: 1.25rem;
 }
 
 .destaques .produto p {
     line-height: 1.5;
 }
 
+
 /* TÍTULO DO CATÁLOGO E FAVORITOS */
+
+/* Mantém o título e a descrição centralizados */
 .titulo-catalogo {
     text-align: center;
-    padding: 50px 20px 20px;
+    padding: 40px 20px 20px;
 }
 
 .titulo-catalogo h1 {
-    font-size: 32px;
+    font-size: 2rem;
     margin-bottom: 10px;
 }
 
 .titulo-catalogo p {
-    font-size: 18px;
+    font-size: 1.125rem;
 }
 
+
 /* PESQUISA E FILTRO */
+
+/* Coloca o campo de pesquisa e o filtro lado a lado */
 .pesquisa {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     gap: 15px;
     padding: 20px;
 }
 
+/* Define a aparência dos campos */
 .pesquisa input,
 .pesquisa select {
+    box-sizing: border-box;
+    width: 100%;
     padding: 12px;
     border: 1px solid #DCE4D8;
     border-radius: 5px;
-    font-size: 16px;
+    font-size: 1rem;
 }
+
 
 /* CATÁLOGO */
+
+/* Espaçamento da área onde os produtos aparecem */
 .catalogo-produtos {
-    padding: 20px 40px;
+    padding: 20px;
 }
 
+/* Organiza os produtos em uma grade que se adapta ao espaço disponível */
 #lista-produtos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 280px));
     justify-content: center;
     gap: 20px;
-    padding: 20px 40px;
+    padding: 20px;
 }
 
+/* Aparência dos cartões criados pelo JavaScript */
 #lista-produtos .produto {
     background-color: white;
     padding: 25px;
@@ -205,6 +263,7 @@ nav a {
     box-sizing: border-box;
 }
 
+/* Define o tamanho das imagens no catálogo */
 #lista-produtos .produto img {
     width: 100%;
     height: 160px;
@@ -212,9 +271,10 @@ nav a {
     border-radius: 6px;
 }
 
+/* Estiliza os links dos produtos */
 #lista-produtos .produto a,
 #lista-favoritos .produto a {
-    color: #647B60;
+    color: #50664D;
     text-decoration: none;
 }
 
@@ -223,15 +283,19 @@ nav a {
     text-decoration: underline;
 }
 
+
 /* PÁGINA DE FAVORITOS */
+
+/* Organiza os produtos salvos pelo visitante */
 #lista-favoritos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 280px));
     justify-content: center;
     gap: 25px;
-    padding: 30px 40px;
+    padding: 20px;
 }
 
+/* Define a aparência dos cartões de favoritos */
 #lista-favoritos .produto {
     width: 100%;
     background-color: white;
@@ -241,6 +305,7 @@ nav a {
     box-sizing: border-box;
 }
 
+/* Mantém as imagens dos favoritos no mesmo tamanho */
 #lista-favoritos .produto img {
     width: 100%;
     height: 160px;
@@ -248,11 +313,14 @@ nav a {
     border-radius: 6px;
 }
 
+
 /* BOTÕES DOS PRODUTOS */
+
+/* Aplica o mesmo estilo aos botões do catálogo, favoritos e detalhes */
 #lista-produtos .produto button,
 #lista-favoritos .produto button,
 #detalhes-produto button {
-    background-color: #879B83;
+    background-color: #647B60;
     color: white;
     border: none;
     padding: 9px 15px;
@@ -260,20 +328,26 @@ nav a {
     cursor: pointer;
 }
 
+/* Muda a cor dos botões quando o mouse passa por cima */
 #lista-produtos .produto button:hover,
 #lista-favoritos .produto button:hover,
 #detalhes-produto button:hover {
-    background-color: #6F846B;
+    background-color: #50664D;
 }
 
+
 /* DETALHES DO PRODUTO */
+
+/* Centraliza as informações do produto selecionado */
 #detalhes-produto {
     max-width: 500px;
+    box-sizing: border-box;
     margin: 40px auto;
-    padding: 30px;
+    padding: 20px;
     text-align: center;
 }
 
+/* Ajusta a imagem que aparece na página de detalhes */
 #detalhes-produto img {
     width: 100%;
     max-width: 300px;
@@ -282,11 +356,15 @@ nav a {
     border-radius: 8px;
 }
 
+
 /* FORMULÁRIO DE INTERESSE */
+
+/* Cria um espaço entre os detalhes do produto e o formulário */
 #formulario-interesse {
     margin-top: 25px;
 }
 
+/* Organiza os campos do formulário um abaixo do outro */
 #formulario-interesse form {
     display: flex;
     flex-direction: column;
@@ -301,115 +379,31 @@ nav a {
     margin: 0;
 }
 
+/* Ajusta o tamanho dos campos de preenchimento */
 #formulario-interesse input,
 #formulario-interesse textarea {
     width: 100%;
     box-sizing: border-box;
-    padding: 9px;
+    padding: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
 }
 
-/* RESPONSIVIDADE */
-@media (max-width: 768px) {
-
-    header {
-        flex-direction: column;
-        gap: 15px;
-        padding: 20px;
-    }
-
-    nav a {
-        margin: 0 8px;
-    }
-
-    .apresentacao {
-        padding: 60px 20px;
-    }
-
-    .apresentacao h1 {
-        font-size: 28px;
-    }
-
-    .como-funciona {
-        padding: 30px 20px;
-    }
-
-    .etapas,
-    .produtos {
-        flex-direction: column;
-    }
-
-    .destaques {
-        padding: 30px 0;
-    }
-
-    .produtos {
-        padding: 20px;
-    }
-}
-
-@media (max-width: 600px) {
-
-    #lista-produtos {
-        grid-template-columns: 1fr;
-        padding: 15px;
-    }
-
-    #lista-favoritos {
-        grid-template-columns: minmax(0, 280px);
-        padding: 15px;
-    }
-
-    .pesquisa {
-        flex-direction: column;
-    }
-}
-
-/* AJUSTES DO FORMULÁRIO EM CELULARES */
-@media (max-width: 600px) {
-
-    #detalhes-produto {
-        padding: 20px;
-        margin: 25px auto;
-    }
-
-    #detalhes-produto h2 {
-        font-size: 26px;
-    }
-
-    #detalhes-produto p {
-        font-size: 16px;
-    }
-
-    #formulario-interesse h3 {
-        font-size: 22px;
-    }
-
-    #formulario-interesse label {
-        font-size: 16px;
-    }
-
-    #formulario-interesse input,
-    #formulario-interesse textarea {
-        padding: 10px;
-        font-size: 16px;
-    }
-
-    #detalhes-produto button {
-        font-size: 15px;
-        padding: 10px 16px;
-    }
-}
 
 /* CADASTRO DE FORNECEDOR */
+
+/* Define o tamanho e a aparência da área de cadastro */
 #cadastro-fornecedor {
     max-width: 500px;
+    width: calc(100% - 40px);
     box-sizing: border-box;
     margin: 30px auto 60px;
-    padding: 30px;
+    padding: 25px;
     background-color: white;
     border-radius: 8px;
 }
 
+/* Organiza os campos do formulário */
 #cadastro-fornecedor form {
     display: flex;
     flex-direction: column;
@@ -422,11 +416,13 @@ nav a {
     margin: 0;
 }
 
+/* Deixa os rótulos acima dos campos */
 #cadastro-fornecedor label {
     display: block;
     margin-bottom: 7px;
 }
 
+/* Define a aparência dos campos de cadastro */
 #cadastro-fornecedor input {
     display: block;
     width: 100%;
@@ -434,18 +430,14 @@ nav a {
     padding: 10px;
     border: 1px solid #DCE4D8;
     border-radius: 5px;
-    font-size: 16px;
+    font-size: 1rem;
 }
 
-#cadastro-fornecedor input:focus {
-    outline: 2px solid #879B83;
-    border-color: #879B83;
-}
-
+/* Estiliza o botão para continuar o cadastro */
 #cadastro-fornecedor button {
     width: 100%;
     box-sizing: border-box;
-    background-color: #879B83;
+    background-color: #647B60;
     color: white;
     border: none;
     padding: 12px;
@@ -454,40 +446,45 @@ nav a {
 }
 
 #cadastro-fornecedor button:hover {
-    background-color: #6F846B;
+    background-color: #50664D;
 }
- 
+
 
 /* CADASTRO DE TEMPEROS */
+
+/* Organiza a área onde o fornecedor adiciona seus produtos */
 #formulario-produtos {
     max-width: 500px;
+    width: calc(100% - 40px);
     box-sizing: border-box;
-    margin: 30px auto 60px;
-    padding: 30px;
+    margin: 15px auto 60px;
+    padding: 25px;
     background-color: white;
     border-radius: 8px;
 }
 
-#formulario-produtos form {
+/* Organiza os campos do formulário de produtos */
+#form-produto-fornecedor {
     display: flex;
     flex-direction: column;
     gap: 15px;
     width: 100%;
 }
 
-#formulario-produtos p {
+#form-produto-fornecedor p {
     width: 100%;
     margin: 0;
 }
 
-#formulario-produtos label {
+#form-produto-fornecedor label {
     display: block;
     margin-bottom: 7px;
 }
 
-#formulario-produtos input,
-#formulario-produtos select,
-#formulario-produtos textarea {
+/* Aplica o mesmo estilo aos campos de texto, seleção e descrição */
+#form-produto-fornecedor input,
+#form-produto-fornecedor select,
+#form-produto-fornecedor textarea {
     display: block;
     width: 100%;
     box-sizing: border-box;
@@ -495,18 +492,20 @@ nav a {
     border: 1px solid #DCE4D8;
     border-radius: 5px;
     font-family: Arial, sans-serif;
-    font-size: 16px;
+    font-size: 1rem;
 }
 
-#formulario-produtos textarea {
+/* Define uma altura mínima para o campo de descrição */
+#form-produto-fornecedor textarea {
     min-height: 90px;
     resize: vertical;
 }
 
-#formulario-produtos button {
+/* Estiliza o botão de adicionar produto */
+#form-produto-fornecedor button {
     width: 100%;
     box-sizing: border-box;
-    background-color: #879B83;
+    background-color: #647B60;
     color: white;
     border: none;
     padding: 12px;
@@ -514,35 +513,22 @@ nav a {
     cursor: pointer;
 }
 
-#formulario-produtos button:hover {
-    background-color: #6F846B;
+#form-produto-fornecedor button:hover {
+    background-color: #50664D;
 }
 
 
-/* AJUSTE DO CADASTRO DE TEMPEROS */
+/* AJUSTES DA ÁREA DE CADASTRO DE TEMPEROS */
+
+/* Aproxima o título do formulário */
 #cadastro-produtos .titulo-catalogo {
     padding: 25px 20px 10px;
 }
 
-#formulario-produtos {
-    max-width: 500px;
-    box-sizing: border-box;
-    margin: 15px auto 60px;
-    padding: 30px;
-    background-color: white;
-    border-radius: 8px;
-}
-
-#formulario-produtos form {
-    width: 100%;
-}
-
-#formulario-produtos p {
-    width: 100%;
-    margin: 0;
-}
 
 /* CARTÕES CLICÁVEIS */
+
+/* Faz com que cada etapa funcione como um link */
 .etapa {
     display: block;
     text-decoration: none;
@@ -550,7 +536,90 @@ nav a {
     cursor: pointer;
 }
 
-.etapa:hover {
-    transform: translateY(-3px);
-    transition: 0.2s;
+
+/* ACESSIBILIDADE */
+
+/* Mostra um destaque quando a pessoa navega usando o teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #344D32;
+    outline-offset: 3px;
+}
+
+
+/* RESPONSIVIDADE */
+
+/* Ajustes para telas maiores, como tablets e computadores */
+@media (min-width: 600px) {
+
+    /* Coloca a pesquisa e o filtro lado a lado */
+    .pesquisa {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .pesquisa input,
+    .pesquisa select {
+        width: auto;
+        min-width: 200px;
+    }
+
+    #lista-produtos,
+    #lista-favoritos {
+        padding: 30px;
+    }
+}
+
+
+/* AJUSTES PARA TELAS MAIORES */
+@media (min-width: 768px) {
+
+    /* Organiza o cabeçalho na horizontal */
+    header {
+        flex-direction: row;
+        padding: 20px 40px;
+    }
+
+    nav {
+        gap: 20px;
+    }
+
+    .apresentacao {
+        padding: 80px 20px;
+    }
+
+    /* Aumenta o título da apresentação */
+    .apresentacao h1 {
+        font-size: 2.25rem;
+    }
+
+    .como-funciona {
+        padding: 40px;
+    }
+
+    /* Coloca as etapas e os produtos lado a lado */
+    .etapas,
+    .produtos {
+        flex-direction: row;
+    }
+
+    .destaques {
+        padding: 40px 0 60px;
+    }
+
+    .produtos {
+        padding: 20px 40px;
+    }
+
+    #detalhes-produto {
+        padding: 30px;
+    }
+
+    #cadastro-fornecedor,
+    #formulario-produtos {
+        padding: 30px;
+    }
 }
