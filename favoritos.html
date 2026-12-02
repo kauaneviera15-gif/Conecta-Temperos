@@ -1,44 +1,53 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+    <!-- Configurações básicas da página -->
     <meta charset="UTF-8">
+    <!-- Permite que a página se adapte a diferentes tamanhos de tela -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Nome que aparece na aba do navegador -->
     <title>Favoritos - Conecta Temperos</title>
 
+    <!-- Link css -->
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-    <!-- Cabeçalho -->
+    <!-- Cabeçalho com o nome do site e os links de navegação -->
     <header>
         <div class="logo">
             Conecta Temperos
         </div>
-<nav>
-    <a href="index.html">Início</a>
-    <a href="catalogo.html">Catálogo</a>
-    <a href="favoritos.html">Favoritos</a>
-    <a href="fornecedor.html">Seja fornecedor</a>
-</nav>
+
+        <!-- Menu para acessar as outras páginas do site -->
+        <nav aria-label="Menu principal">
+            <a href="index.html">Início</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="favoritos.html">Favoritos</a>
+            <a href="fornecedor.html">Seja fornecedor</a>
+        </nav>
     </header>
 
     <main>
 
-        <!-- Título da página -->
+        <!-- Apresentação da página de favoritos -->
         <section class="titulo-catalogo">
             <h1>Meus favoritos</h1>
             <p>Aqui estão os temperos que você salvou.</p>
         </section>
 
-        <!-- Lista de favoritos -->
+        <!-- Espaço onde o JavaScript vai mostrar os produtos favoritos -->
         <section class="catalogo-produtos">
-            <div id="lista-favoritos"></div>
+            <div id="lista-favoritos" aria-live="polite"></div>
         </section>
 
     </main>
 
+    <!-- Arquivo JavaScript que carrega e organiza a lista de favoritos -->
     <script src="js/script.js"></script>
 
 </body>
