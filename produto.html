@@ -1,24 +1,32 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
+
     <!-- Configurações básicas da página -->
     <meta charset="UTF-8">
+
     <!-- Permite que a página se adapte a diferentes tamanhos de tela -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Nome que aparece na aba do navegador -->
     <title>Produto - Conecta Temperos</title>
 
-    <!-- Link css -->
+    <!-- Importa a fonte Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Conecta o arquivo CSS -->
     <link rel="stylesheet" href="css/style.css">
+
 </head>
 
 <body>
 
-    <!-- Cabeçalho com o nome do projeto e o menu de navegação -->
+    <!-- Cabeçalho com o nome do projeto, navegação e acessibilidade -->
     <header>
+
         <div class="logo">
             Conecta Temperos
         </div>
@@ -30,13 +38,36 @@
             <a href="favoritos.html">Favoritos</a>
             <a href="fornecedor.html">Seja fornecedor</a>
         </nav>
+
+        <!-- Recursos de acessibilidade -->
+        <div class="acessibilidade">
+
+            <!-- Botão para ativar ou desativar o modo escuro -->
+            <button id="btn-tema" type="button" aria-label="Ativar modo escuro">
+                 Modo escuro
+            </button>
+
+            <!-- Botão para diminuir o tamanho da fonte -->
+            <button id="diminuir-fonte" type="button" aria-label="Diminuir tamanho da fonte">
+                A−
+            </button>
+
+            <!-- Botão para aumentar o tamanho da fonte -->
+            <button id="aumentar-fonte" type="button" aria-label="Aumentar tamanho da fonte">
+                A+
+            </button>
+
+        </div>
+
     </header>
 
     <main>
 
         <!-- Área onde serão mostradas as informações do produto escolhido -->
         <section class="detalhes-produto" id="detalhes-produto" aria-live="polite">
+
             <p>Carregando informações do produto...</p>
+
         </section>
 
     </main>
@@ -45,4 +76,5 @@
     <script src="js/script.js"></script>
 
 </body>
+
 </html>
