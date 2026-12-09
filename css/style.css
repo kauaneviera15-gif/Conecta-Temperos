@@ -1,3 +1,4 @@
+
 /* Define a aparência básica de todas as páginas */
 body {
     margin: 0;
@@ -689,138 +690,6 @@ body.tema-escuro textarea:focus-visible {
 }
 
 
-/* API DE RECEITAS - THEMEALDB         
-
-/* Organiza a área de pesquisa de receitas */
-.receitas {
-    padding: 30px 20px;
-    text-align: center;
-}
-
-/* Estiliza o campo de pesquisa e o botão */
-.pesquisa-receitas {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 10px;
-    max-width: 500px;
-    margin: 20px auto;
-}
-
-/* Define a aparência do campo de pesquisa */
-.pesquisa-receitas input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 12px;
-    border: 1px solid #DCE4D8;
-    border-radius: 5px;
-    font-size: 1rem;
-}
-
-/* Estiliza o botão de pesquisa */
-.pesquisa-receitas button {
-    background-color: #647B60;
-    color: white;
-    border: none;
-    padding: 12px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-/* Muda a cor do botão ao passar o mouse */
-.pesquisa-receitas button:hover {
-    background-color: #50664D;
-}
-
-/* Organiza os cartões das receitas */
-#lista-receitas {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 280px));
-    justify-content: center;
-    gap: 20px;
-    margin-top: 25px;
-}
-
-/* Define a aparência dos cartões */
-.receita-card {
-    background-color: white;
-    padding: 20px;
-    border-radius: 8px;
-    text-align: center;
-    box-sizing: border-box;
-}
-
-/* Ajusta as imagens das receitas */
-.imagem-receita {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 6px;
-}
-
-/* Estiliza os títulos das receitas */
-.receita-card h3 {
-    color: #647B60;
-    font-size: 1.25rem;
-}
-
-/* Organiza os textos dos cartões */
-.receita-card p {
-    line-height: 1.5;
-}
-
-/* Estiliza o link para a receita completa */
-.receita-card a {
-    display: inline-block;
-    background-color: #647B60;
-    color: white;
-    text-decoration: none;
-    padding: 10px 15px;
-    border-radius: 5px;
-    margin-top: 10px;
-}
-
-/* Muda a cor do link ao passar o mouse */
-.receita-card a:hover {
-    background-color: #50664D;
-}
-
-/* Ajusta a área de receitas no modo escuro */
-body.tema-escuro .receita-card {
-    background-color: #2C322C;
-    color: #E5E8E1;
-}
-
-/* Ajusta a cor dos títulos no modo escuro */
-body.tema-escuro .receita-card h3 {
-    color: #A8C3A2;
-}
-
-/* Ajusta o campo de pesquisa no modo escuro */
-body.tema-escuro .pesquisa-receitas input {
-    background-color: #252A25;
-    color: #E5E8E1;
-    border-color: #596557;
-}
-
-/* Ajusta a pesquisa para telas maiores */
-@media (min-width: 600px) {
-
-    .pesquisa-receitas {
-        flex-direction: row;
-        align-items: center;
-    }
-
-    .pesquisa-receitas input {
-        flex: 1;
-    }
-
-    .pesquisa-receitas button {
-        width: auto;
-    }
-}
-
-
 /* =========================================================
    MELHORIAS VISUAIS DA PÁGINA INICIAL - CONECTA TEMPEROS
    Mantém a paleta original verde e bege
@@ -975,26 +844,6 @@ body.tema-escuro .pesquisa-receitas input {
     color: white;
 }
 
-/* Área de receitas mais organizada */
-.receitas {
-    background-color: #E8EDE3;
-    padding: 45px 20px;
-}
-
-.pesquisa-receitas label {
-    text-align: left;
-    font-weight: 500;
-}
-
-.pesquisa-receitas input {
-    background-color: white;
-}
-
-#lista-receitas .receita-card {
-    border: 1px solid #DCE4D8;
-    box-shadow: 0 3px 10px rgba(69, 77, 67, 0.06);
-}
-
 /* Perguntas frequentes com details e summary */
 .perguntas-frequentes {
     padding: 45px 20px 60px;
@@ -1080,8 +929,7 @@ body.tema-escuro .pesquisa-receitas input {
 }
 
 /* Ajustes das novas áreas no modo escuro */
-body.tema-escuro .apresentacao,
-body.tema-escuro .receitas {
+body.tema-escuro .apresentacao {
     background-color: #2C322C;
 }
 
@@ -1139,10 +987,6 @@ body.tema-escuro .rodape {
 
     .destaques {
         padding: 55px 0 65px;
-    }
-
-    .receitas {
-        padding: 55px 30px;
     }
 
     .conteudo-rodape {
