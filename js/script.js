@@ -1,11 +1,9 @@
-
 // CONECTA TEMPEROS
 
-// Aqui fica os produtos que serão carregados do arquivo JSON e também os produtos cadastrados pelos fornecedores
+// Aqui ficam os produtos carregados do JSON e os cadastrados pelos fornecedores
 let produtos = [];
 
 // Busca os favoritos que já foram salvos anteriormente
-// Se ainda não existir nenhum, começo com uma lista vazia.
 let favoritos = JSON.parse(localStorage.getItem("favoritos")) || [];
 
 // Identifica os elementos que vou utilizar nas páginas
@@ -15,9 +13,27 @@ const filtroCategoria = document.getElementById("filtro-categoria");
 const listaFavoritos = document.getElementById("lista-favoritos");
 const detalhesProduto = document.getElementById("detalhes-produto");
 
+
+// VALIDAÇÕES
+
+// Verifica se o campo contém algum texto
+function textoValido(valor) {
+    return valor.trim() !== "";
+}
+
+// Verifica se o WhatsApp possui 11 dígitos
+// Considera o DDD e o número de celular
+function whatsappValido(valor) {
+    const numero = valor.replace(/\D/g, "");
+
+    return numero.length === 11 &&
+        /^[1-9]{2}9[0-9]{8}$/.test(numero);
+}
+
+
 // FORMATAÇÃO DE PREÇOS
 
-// Deixo o preço com duas casas decimais e vírgula, seguindo o formato que usamos normalmente no Brasil
+// Deixo o preço com duas casas decimais e vírgula
 function formatarPreco(preco) {
     return Number(preco).toFixed(2).replace(".", ",");
 }
@@ -25,7 +41,7 @@ function formatarPreco(preco) {
 
 // FAVORITOS
 
-// Essa função permite adicionar um produto aos favoritos ou retirar ele da lista quando o usuário clicar novamente
+// Adiciona ou remove um produto dos favoritos
 function adicionarFavorito(nome) {
 
     if (favoritos.includes(nome)) {
@@ -39,10 +55,10 @@ function adicionarFavorito(nome) {
         favoritos.push(nome);
     }
 
-    // Salva a lista atualizada para não perder os favoritos quando a página for fechada ou atualizada.
+    // Salva a lista atualizada no navegador
     localStorage.setItem("favoritos", JSON.stringify(favoritos));
 
-    // Atualiza as listas para mostrar a mudança na tela
+    // Atualiza as listas para mostrar a mudança
     if (listaProdutos) {
         mostrarProdutosFiltrados();
     }
@@ -65,8 +81,7 @@ function mostrarProdutos(lista) {
         return;
     }
 
-    // Usa map() para montar o HTML de cada produto da lista
-    // Assim consigo criar todos os cards de uma vez
+    // Usa map() para montar o HTML de cada produto
     const cards = lista.map(function(produto) {
 
         const estaFavoritado = favoritos.includes(produto.nome);
@@ -104,15 +119,16 @@ function mostrarProdutos(lista) {
     listaProdutos.innerHTML = cards.join("");
 }
 
+
 // PESQUISA E FILTRO
 
-// Aqui faz a pesquisa pelo nome e pelo tipo de tempero
+// Faz a pesquisa pelo nome e pelo tipo de tempero
 function mostrarProdutosFiltrados() {
 
     const pesquisa = campoPesquisa.value.toLowerCase();
     const categoria = filtroCategoria.value;
 
-    // O filter() deixa na lista somente os produtos que correspondem ao que foi pesquisado
+    // O filter() deixa somente os produtos correspondentes
     const produtosFiltrados = produtos.filter(function(produto) {
 
         return produto.nome.toLowerCase().includes(pesquisa) &&
@@ -121,14 +137,14 @@ function mostrarProdutosFiltrados() {
 
     mostrarProdutos(produtosFiltrados);
 
-    // Atualiza o resumo de acordo com os produtos que aparecem na pesquisa
+    // Atualiza o resumo do catálogo
     mostrarResumoCatalogo(produtosFiltrados);
 }
 
+
 // RESUMO DO CATÁLOGO
 
-// Uso reduce() para calcular o preço médio dos produtos
-// O resumo só aparece se existir um elemento com esse ID no HTML
+// Usa reduce() para calcular o preço médio dos produtos
 function mostrarResumoCatalogo(lista) {
 
     const resumo = document.getElementById("resumo-catalogo");
@@ -153,9 +169,10 @@ function mostrarResumoCatalogo(lista) {
         " | Preço médio: R$ " + formatarPreco(precoMedio);
 }
 
+
 // PRODUTOS FAVORITOS
 
-// Mostra somente os produtos que o usuário marcou como favoritos
+// Mostra somente os produtos marcados como favoritos
 function mostrarFavoritos() {
 
     listaFavoritos.innerHTML = "";
@@ -206,15 +223,16 @@ function mostrarFavoritos() {
     }
 }
 
+
 // DETALHES DO PRODUTO
 
-// Quando o usuário seleciona um produto busca o nome dele na URL para encontrar suas informações
+// Busca o produto selecionado por meio do nome presente na URL
 function mostrarDetalhesProduto() {
 
     const parametros = new URLSearchParams(window.location.search);
     const nomeProduto = parametros.get("nome");
 
-    // Uso find() porque preciso encontrar um produto específico.
+    // Usa find() para encontrar um produto específico
     const produtoSelecionado = produtos.find(function(produto) {
         return produto.nome === nomeProduto;
     });
@@ -281,6 +299,7 @@ function mostrarDetalhesProduto() {
     }
 }
 
+
 // FORMULÁRIO DE INTERESSE
 
 // Mostra o formulário somente quando clicar no botão
@@ -290,20 +309,43 @@ function mostrarFormularioInteresse() {
 }
 
 
-// Aqui recebe os dados preenchidos no formulário
+// Recebe e valida os dados preenchidos no formulário
 function enviarInteresse(event) {
 
     event.preventDefault();
 
     const nome = document.getElementById("nome-comprador").value;
+    const estabelecimento = document.getElementById("estabelecimento").value;
+    const whatsapp = document.getElementById("whatsapp").value;
+    const mensagem = document.getElementById("mensagem").value;
+
+    if (!textoValido(nome)) {
+        alert("Informe seu nome.");
+        return;
+    }
+
+    if (!textoValido(estabelecimento)) {
+        alert("Informe o nome do estabelecimento.");
+        return;
+    }
+
+    if (!whatsappValido(whatsapp)) {
+        alert("Informe um WhatsApp válido com 11 dígitos, incluindo o DDD.");
+        return;
+    }
+
+    if (!textoValido(mensagem)) {
+        alert("Informe uma mensagem.");
+        return;
+    }
 
     alert("Obrigado, " + nome + "! Seu interesse foi registrado.");
 }
 
-// CARREGA PRODUTOS DO JSON
-// Aqui busca os produtos que deixei salvos no arquivo JSON para conseguir mostrar eles no catálogo do site
 
-// Mostra uma mensagem enquanto os produtos estão sendo carregados
+// CARREGA PRODUTOS DO JSON
+
+// Busca os produtos do arquivo JSON para mostrar no catálogo
 if (listaProdutos) {
     listaProdutos.innerHTML = "<p>Carregando produtos...</p>";
 }
@@ -321,16 +363,15 @@ fetch("dados/produtos.json")
 
     .then(function(dados) {
 
-        // Recebe os produtos que estão no arquivo JSON
+        // Recebe os produtos do arquivo JSON
         produtos = dados;
 
-        // Busca os produtos que foram cadastrados pelos fornecedores
+        // Busca os produtos cadastrados pelos fornecedores
         const produtosFornecedor =
             JSON.parse(localStorage.getItem("produtosFornecedor")) || [];
 
         // Junta as duas listas para exibir no catálogo
         produtos = produtos.concat(produtosFornecedor);
-
 
         // Verifica se os elementos do catálogo existem na página
         if (listaProdutos && campoPesquisa && filtroCategoria) {
@@ -342,14 +383,12 @@ fetch("dados/produtos.json")
             mostrarProdutosFiltrados();
         }
 
-
-        // Se a página tiver a área de favoritos mostra os produtos salvos
+        // Mostra os favoritos, se a página possuir essa área
         if (listaFavoritos) {
             mostrarFavoritos();
         }
 
-
-        // Se estiver na página de detalhes carrega o produto selecionado.
+        // Carrega os detalhes do produto selecionado
         if (detalhesProduto) {
             mostrarDetalhesProduto();
         }
@@ -358,7 +397,7 @@ fetch("dados/produtos.json")
 
     .catch(function(erro) {
 
-        // Se acontecer algum problema no carregamento mostra uma mensagem para o usuário
+        // Mostra uma mensagem caso aconteça algum problema
         console.error(erro);
 
         if (listaProdutos) {
@@ -376,7 +415,7 @@ fetch("dados/produtos.json")
                 "<p>Não foi possível carregar os detalhes do produto.</p>";
         }
 
-        // Informa também no resumo quando acontece algum problema no carregamento
+        // Atualiza o resumo caso aconteça um erro
         const resumo = document.getElementById("resumo-catalogo");
 
         if (resumo) {
@@ -396,16 +435,42 @@ if (formularioFornecedor) {
 
         event.preventDefault();
 
+        const nome = document.getElementById("nome-fornecedor").value;
+        const empresa = document.getElementById("empresa").value;
+        const cidade = document.getElementById("cidade").value;
+        const whatsapp = document.getElementById("whatsapp-fornecedor").value;
+
+        // Valida os campos do fornecedor
+        if (!textoValido(nome)) {
+            alert("Informe seu nome.");
+            return;
+        }
+
+        if (!textoValido(empresa)) {
+            alert("Informe o nome da empresa.");
+            return;
+        }
+
+        if (!textoValido(cidade)) {
+            alert("Informe sua cidade.");
+            return;
+        }
+
+        if (!whatsappValido(whatsapp)) {
+            alert("Informe um WhatsApp válido com 11 dígitos, incluindo o DDD.");
+            return;
+        }
+
         // Organiza as informações preenchidas em um objeto
         const fornecedor = {
 
-            nome: document.getElementById("nome-fornecedor").value,
+            nome: nome.trim(),
 
-            empresa: document.getElementById("empresa").value,
+            empresa: empresa.trim(),
 
-            cidade: document.getElementById("cidade").value,
+            cidade: cidade.trim(),
 
-            whatsapp: document.getElementById("whatsapp-fornecedor").value
+            whatsapp: whatsapp.replace(/\D/g, "")
         };
 
         try {
@@ -413,7 +478,7 @@ if (formularioFornecedor) {
             // Salva os dados do fornecedor no navegador
             localStorage.setItem("fornecedor", JSON.stringify(fornecedor));
 
-            // Depois do cadastro, libera a parte de adicionar produtos.
+            // Depois do cadastro, libera a parte de adicionar produtos
             document.getElementById("cadastro-fornecedor").style.display = "none";
 
             document.getElementById("cadastro-produtos").style.display = "block";
@@ -429,7 +494,8 @@ if (formularioFornecedor) {
     });
 }
 
-// Cadastro de produtos pelo fornecedor
+
+// CADASTRO DE PRODUTOS PELO FORNECEDOR
 
 // Identifica o formulário usado para cadastrar novos temperos
 const formularioProduto = document.getElementById("form-produto-fornecedor");
@@ -440,21 +506,47 @@ if (formularioProduto) {
 
         event.preventDefault();
 
+        const nome = document.getElementById("nome-tempero").value;
+        const categoria = document.getElementById("categoria-tempero").value;
+        const descricao = document.getElementById("descricao-tempero").value;
+        const preco = Number(document.getElementById("preco-tempero").value);
+
+        // Valida os campos do tempero
+        if (!textoValido(nome)) {
+            alert("Informe o nome do tempero.");
+            return;
+        }
+
+        if (!textoValido(categoria)) {
+            alert("Selecione uma categoria.");
+            return;
+        }
+
+        if (!textoValido(descricao)) {
+            alert("Informe a descrição do tempero.");
+            return;
+        }
+
+        if (!Number.isFinite(preco) || preco <= 0) {
+            alert("Informe um preço válido maior que zero.");
+            return;
+        }
+
         const campoImagem = document.getElementById("imagem-tempero");
         const arquivo = campoImagem.files[0];
 
-        // Organiza os dados do novo tempero e salvo no navegador
+        // Organiza os dados do novo tempero e salva no navegador
         function salvarProduto(imagem) {
 
             const novoProduto = {
 
-                nome: document.getElementById("nome-tempero").value,
+                nome: nome.trim(),
 
-                categoria: document.getElementById("categoria-tempero").value,
+                categoria: categoria,
 
-                descricao: document.getElementById("descricao-tempero").value,
+                descricao: descricao.trim(),
 
-                preco: Number(document.getElementById("preco-tempero").value),
+                preco: preco,
 
                 imagem: imagem
             };
@@ -465,7 +557,7 @@ if (formularioProduto) {
                 let produtosFornecedor =
                     JSON.parse(localStorage.getItem("produtosFornecedor")) || [];
 
-                // Adiciona o novo tempero à lista.
+                // Adiciona o novo tempero à lista
                 produtosFornecedor.push(novoProduto);
 
                 // Atualiza os dados salvos no navegador
@@ -489,7 +581,15 @@ if (formularioProduto) {
         // Verifica se o fornecedor escolheu uma imagem
         if (arquivo) {
 
-            // Limita o tamanho da imagem para não ocupar muito espaço
+            // Verifica se o arquivo é uma imagem
+            if (!arquivo.type.startsWith("image/")) {
+
+                alert("Selecione um arquivo de imagem válido.");
+
+                return;
+            }
+
+            // Limita o tamanho da imagem a 500 KB
             if (arquivo.size > 500 * 1024) {
 
                 alert("Escolha uma imagem de até 500 KB.");
@@ -497,7 +597,7 @@ if (formularioProduto) {
                 return;
             }
 
-            // Uso FileReader para conseguir salvar a imagem no navegador
+            // Usa FileReader para salvar a imagem no navegador
             const leitor = new FileReader();
 
             leitor.onload = function() {
@@ -516,6 +616,452 @@ if (formularioProduto) {
 
             // Se não tiver imagem, salva o produto mesmo assim
             salvarProduto("");
+        }
+    });
+}
+// ==========================================
+// ACESSIBILIDADE - CONECTA TEMPEROS
+// ==========================================
+
+
+// MODO ESCURO
+
+// Identifica o botão responsável por ativar o modo escuro
+const botaoTema = document.getElementById("btn-tema");
+
+// Verifica se o usuário já escolheu um tema anteriormente
+const temaSalvo = localStorage.getItem("tema");
+
+// Aplica o tema escuro caso ele tenha sido escolhido anteriormente
+if (temaSalvo === "escuro") {
+    document.body.classList.add("tema-escuro");
+}
+
+// Atualiza o texto e a descrição do botão de tema
+function atualizarBotaoTema() {
+
+    if (!botaoTema) {
+        return;
+    }
+
+    // Verifica se o modo escuro está ativado
+    const modoEscuroAtivo =
+        document.body.classList.contains("tema-escuro");
+
+    if (modoEscuroAtivo) {
+
+        botaoTema.textContent = "☀️ Modo claro";
+
+        botaoTema.setAttribute(
+            "aria-label",
+            "Ativar modo claro"
+        );
+
+    } else {
+
+        botaoTema.textContent = "🌙 Modo escuro";
+
+        botaoTema.setAttribute(
+            "aria-label",
+            "Ativar modo escuro"
+        );
+    }
+}
+
+// Atualiza o botão ao carregar a página
+atualizarBotaoTema();
+
+// Ativa ou desativa o modo escuro ao clicar no botão
+if (botaoTema) {
+
+    botaoTema.addEventListener("click", function() {
+
+        // Alterna entre o tema claro e o escuro
+        document.body.classList.toggle("tema-escuro");
+
+        // Verifica qual tema está ativo
+        const modoEscuroAtivo =
+            document.body.classList.contains("tema-escuro");
+
+        // Salva a preferência do usuário no navegador
+        if (modoEscuroAtivo) {
+
+            localStorage.setItem("tema", "escuro");
+
+        } else {
+
+            localStorage.setItem("tema", "claro");
+        }
+
+        // Atualiza o texto do botão
+        atualizarBotaoTema();
+    });
+}
+
+// AUMENTAR E DIMINUIR TAMANHO DA FONTE
+
+
+// Identifica os botões de alteração do tamanho da fonte
+const botaoAumentarFonte =
+    document.getElementById("aumentar-fonte");
+
+const botaoDiminuirFonte =
+    document.getElementById("diminuir-fonte");
+
+// Define o tamanho padrão da fonte
+const tamanhoFontePadrao = 16;
+
+// Define o tamanho mínimo permitido
+const tamanhoFonteMinimo = 12;
+
+// Define o tamanho máximo permitido
+const tamanhoFonteMaximo = 24;
+
+// Define quanto a fonte aumenta ou diminui por clique
+const incrementoFonte = 2;
+
+// Recupera o tamanho da fonte salvo anteriormente
+let tamanhoFonteSalvo =
+    Number(localStorage.getItem("tamanhoFonte"));
+
+// Verifica se o tamanho salvo é válido
+if (
+    !Number.isFinite(tamanhoFonteSalvo) ||
+    tamanhoFonteSalvo < tamanhoFonteMinimo ||
+    tamanhoFonteSalvo > tamanhoFonteMaximo
+) {
+
+    tamanhoFonteSalvo = tamanhoFontePadrao;
+}
+
+// Aplica o tamanho da fonte ao documento
+function aplicarTamanhoFonte(tamanho) {
+
+    // Altera o tamanho da fonte principal do site
+    document.documentElement.style.fontSize = tamanho + "px";
+
+    // Salva a preferência do usuário no navegador
+    localStorage.setItem("tamanhoFonte", tamanho);
+}
+
+// Aplica o tamanho da fonte ao carregar a página
+aplicarTamanhoFonte(tamanhoFonteSalvo);
+
+
+// AUMENTAR FONTE
+
+// Aumenta o tamanho da fonte ao clicar no botão A+
+if (botaoAumentarFonte) {
+
+    botaoAumentarFonte.addEventListener("click", function() {
+
+        // Aumenta a fonte respeitando o limite máximo
+        if (tamanhoFonteSalvo < tamanhoFonteMaximo) {
+
+            tamanhoFonteSalvo += incrementoFonte;
+
+            aplicarTamanhoFonte(tamanhoFonteSalvo);
+        }
+    });
+}
+
+
+// DIMINUIR FONTE
+
+// Diminui o tamanho da fonte ao clicar no botão A-
+if (botaoDiminuirFonte) {
+
+    botaoDiminuirFonte.addEventListener("click", function() {
+
+        // Diminui a fonte respeitando o limite mínimo
+        if (tamanhoFonteSalvo > tamanhoFonteMinimo) {
+
+            tamanhoFonteSalvo -= incrementoFonte;
+
+            aplicarTamanhoFonte(tamanhoFonteSalvo);
+        }
+    });
+}
+// API DE RECEITAS - THEMEALDB
+
+// Identifica os elementos da área de receitas
+const campoPesquisaReceita =
+    document.getElementById("pesquisa-receita");
+
+const botaoBuscarReceita =
+    document.getElementById("buscar-receita");
+
+const listaReceitas =
+    document.getElementById("lista-receitas");
+
+
+// Pesquisa receitas utilizando a API TheMealDB
+function buscarReceitas() {
+
+    // Verifica se os elementos existem na página
+    if (!campoPesquisaReceita || !listaReceitas) {
+        return;
+    }
+
+    // Recupera o nome digitado pelo usuário
+    const pesquisa = campoPesquisaReceita.value.trim();
+
+    // Verifica se foi informado algum texto
+    if (pesquisa === "") {
+
+        listaReceitas.innerHTML =
+            "<p>Digite o nome de uma receita para pesquisar.</p>";
+
+        return;
+    }
+
+    // Mostra uma mensagem enquanto a API realiza a busca
+    listaReceitas.innerHTML =
+        "<p>Buscando receitas...</p>";
+
+    // Monta o endereço da API com o nome pesquisado
+    const enderecoAPI =
+        "https://www.themealdb.com/api/json/v1/1/search.php?s=" +
+        encodeURIComponent(pesquisa);
+
+    // Realiza a busca das receitas
+    fetch(enderecoAPI)
+
+        .then(function(resposta) {
+
+            // Verifica se a resposta foi recebida corretamente
+            if (!resposta.ok) {
+                throw new Error("Não foi possível buscar as receitas.");
+            }
+
+            return resposta.json();
+        })
+
+        .then(function(dados) {
+
+            // Recebe as receitas retornadas pela API
+            const receitas = dados.meals;
+
+            // Verifica se alguma receita foi encontrada
+            if (!receitas) {
+
+                listaReceitas.innerHTML =
+                    "<p>Nenhuma receita encontrada. Tente outro nome.</p>";
+
+                return;
+            }
+
+            // Usa map() para organizar as receitas em cartões
+            const cards = receitas.map(function(receita) {
+
+                // Limita a quantidade de instruções exibidas
+                const instrucoes =
+                    receita.strInstructions.substring(0, 250) + "...";
+
+                return `
+                    <div class="receita-card">
+
+                        <img
+                            src="${receita.strMealThumb}"
+                            alt="Imagem da receita ${receita.strMeal}"
+                            class="imagem-receita"
+                        >
+
+                        <h3>${receita.strMeal}</h3>
+
+                        <p>
+                            Categoria: ${receita.strCategory}
+                        </p>
+
+                        <p>
+                            Origem: ${receita.strArea}
+                        </p>
+
+                        <p>
+                            ${instrucoes}
+                        </p>
+
+                        ${receita.strSource ? `
+                            <a href="${receita.strSource}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Ver receita completa
+                            </a>
+                        ` : ""}
+
+                    </div>
+                `;
+            });
+
+            // Exibe os cartões de receitas na página
+            listaReceitas.innerHTML = cards.join("");
+        })
+
+        .catch(function(erro) {
+
+            // Mostra uma mensagem caso aconteça algum problema
+            console.error(erro);
+
+            listaReceitas.innerHTML =
+                "<p>Não foi possível carregar as receitas. Tente novamente.</p>";
+        });
+}
+
+
+// Ativa a pesquisa ao clicar no botão
+if (botaoBuscarReceita) {
+
+    botaoBuscarReceita.addEventListener("click", buscarReceitas);
+}
+
+
+// Permite pesquisar ao pressionar Enter
+if (campoPesquisaReceita) {
+
+    campoPesquisaReceita.addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+
+            buscarReceitas();
+        }
+    });
+}
+
+
+// API DA WIKIPEDIA - CONHEÇA OS TEMPEROS
+
+
+// Identifica os elementos da pesquisa de temperos
+const campoPesquisaTempero =
+    document.getElementById("pesquisa-tempero");
+
+const botaoBuscarTempero =
+    document.getElementById("buscar-tempero");
+
+const resultadoTempero =
+    document.getElementById("resultado-tempero");
+
+
+// Pesquisa informações sobre temperos na Wikipedia
+function buscarTempero() {
+
+    // Verifica se os elementos existem na página
+    if (!campoPesquisaTempero || !resultadoTempero) {
+        return;
+    }
+
+    // Recupera o nome digitado pelo usuário
+    const pesquisa = campoPesquisaTempero.value.trim();
+
+    // Verifica se foi informado algum texto
+    if (pesquisa === "") {
+
+        resultadoTempero.innerHTML =
+            "<p>Digite o nome de um tempero para pesquisar.</p>";
+
+        return;
+    }
+
+    // Mostra uma mensagem enquanto a busca é realizada
+    resultadoTempero.innerHTML =
+        "<p>Buscando informações sobre o tempero...</p>";
+
+    // Monta o endereço da API da Wikipedia em português
+    const enderecoAPI =
+        "https://pt.wikipedia.org/api/rest_v1/page/summary/" +
+        encodeURIComponent(pesquisa);
+
+    // Realiza a busca das informações
+    fetch(enderecoAPI)
+
+        .then(function(resposta) {
+
+            // Verifica se a resposta foi recebida corretamente
+            if (!resposta.ok) {
+                throw new Error("Tempero não encontrado.");
+            }
+
+            return resposta.json();
+        })
+
+        .then(function(dados) {
+
+            // Verifica se a Wikipedia retornou um resumo
+            if (!dados.extract) {
+
+                resultadoTempero.innerHTML =
+                    "<p>Nenhuma informação encontrada. Tente outro tempero.</p>";
+
+                return;
+            }
+
+            // Recupera a imagem do artigo, caso exista
+            const imagem = dados.thumbnail
+                ? dados.thumbnail.source
+                : "";
+
+            // Monta o conteúdo com as informações encontradas
+            resultadoTempero.innerHTML = `
+
+                <div class="resultado-tempero-card">
+
+                    ${imagem ? `
+                        <img
+                            src="${imagem}"
+                            alt="Imagem de ${dados.title}"
+                            class="imagem-tempero"
+                        >
+                    ` : ""}
+
+                    <h3>${dados.title}</h3>
+
+                    <p>
+                        ${dados.extract}
+                    </p>
+
+                    <a
+                        href="${dados.content_urls.desktop.page}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Ler artigo completo na Wikipedia
+                    </a>
+
+                </div>
+
+            `;
+        })
+
+        .catch(function(erro) {
+
+            // Mostra uma mensagem caso aconteça algum problema
+            console.error(erro);
+
+            resultadoTempero.innerHTML = `
+                <p>
+                    Não foi possível encontrar informações sobre esse tempero.
+                    Tente pesquisar outro nome.
+                </p>
+            `;
+        });
+}
+
+
+// Ativa a pesquisa ao clicar no botão
+if (botaoBuscarTempero) {
+
+    botaoBuscarTempero.addEventListener("click", buscarTempero);
+}
+
+
+// Permite pesquisar ao pressionar Enter
+if (campoPesquisaTempero) {
+
+    campoPesquisaTempero.addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+
+            buscarTempero();
         }
     });
 }
