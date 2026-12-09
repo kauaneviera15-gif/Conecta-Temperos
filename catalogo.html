@@ -1,43 +1,75 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
+
     <!-- Configurações básicas da página -->
     <meta charset="UTF-8">
+
     <!-- Permite que o catálogo se adapte a diferentes tamanhos de tela -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Título que aparece na aba do navegador -->
     <title>Catálogo - Conecta Temperos</title>
 
-    <!-- Link css-->
+    <!-- Importa a fonte Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Conecta o arquivo CSS -->
     <link rel="stylesheet" href="css/style.css">
+
 </head>
 
 <body>
 
-    <!-- Cabeçalho com o nome do projeto e os links para outras páginas -->
+    <!-- Cabeçalho com o nome do projeto, navegação e acessibilidade -->
     <header>
+
         <div class="logo">
             Conecta Temperos
         </div>
 
         <!-- Menu de navegação do site -->
-        <nav aria-label="Menu principal">
+        <nav>
             <a href="index.html">Início</a>
             <a href="catalogo.html">Catálogo</a>
             <a href="favoritos.html">Favoritos</a>
             <a href="fornecedor.html">Seja fornecedor</a>
         </nav>
+
+        <!-- Recursos de acessibilidade -->
+        <div class="acessibilidade">
+
+            <!-- Botão para ativar ou desativar o modo escuro -->
+            <button id="btn-tema" type="button" aria-label="Ativar modo escuro">
+                 Modo escuro
+            </button>
+
+            <!-- Botão para diminuir o tamanho da fonte -->
+            <button id="diminuir-fonte" type="button" aria-label="Diminuir tamanho da fonte">
+                A−
+            </button>
+
+            <!-- Botão para aumentar o tamanho da fonte -->
+            <button id="aumentar-fonte" type="button" aria-label="Aumentar tamanho da fonte">
+                A+
+            </button>
+
+        </div>
+
     </header>
 
     <main>
 
         <!-- Apresentação da página do catálogo -->
         <section class="titulo-catalogo">
+
             <h1>Nosso catálogo</h1>
+
             <p>Encontre os temperos que seu estabelecimento precisa.</p>
+
         </section>
 
         <!-- Área onde o visitante pode pesquisar e filtrar os produtos -->
@@ -53,25 +85,29 @@
 
             <!-- Opções para mostrar produtos de uma categoria específica -->
             <select id="filtro-categoria" aria-label="Filtrar por categoria">
-                <option value="">Todas as categorias</option>
+
                 <option value="ervas">Ervas</option>
                 <option value="especiarias">Especiarias</option>
                 <option value="pimentas">Pimentas</option>
                 <option value="misturas">Misturas</option>
                 <option value="temperos">Temperos</option>
+
             </select>
 
         </section>
 
         <!-- Os produtos serão carregados e exibidos aqui pelo JavaScript -->
         <section class="catalogo-produtos">
-            <div id="lista-produtos" aria-live="polite"></div>
+
+            <div id="lista-produtos"></div>
+
         </section>
 
     </main>
 
-    <!-- Conecta o JavaScript, responsável pela pesquisa, filtros e exibição dos produtos -->
+    <!-- Conecta o JavaScript responsável pelas funcionalidades do site -->
     <script src="js/script.js"></script>
 
 </body>
+
 </html>
