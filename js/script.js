@@ -1,3 +1,4 @@
+
 // CONECTA TEMPEROS
 
 // Aqui ficam os produtos carregados do JSON e os cadastrados pelos fornecedores
@@ -619,6 +620,8 @@ if (formularioProduto) {
         }
     });
 }
+
+
 // ==========================================
 // ACESSIBILIDADE - CONECTA TEMPEROS
 // ==========================================
@@ -697,6 +700,7 @@ if (botaoTema) {
         atualizarBotaoTema();
     });
 }
+
 
 // AUMENTAR E DIMINUIR TAMANHO DA FONTE
 
@@ -779,150 +783,6 @@ if (botaoDiminuirFonte) {
             tamanhoFonteSalvo -= incrementoFonte;
 
             aplicarTamanhoFonte(tamanhoFonteSalvo);
-        }
-    });
-}
-// API DE RECEITAS - THEMEALDB
-
-// Identifica os elementos da área de receitas
-const campoPesquisaReceita =
-    document.getElementById("pesquisa-receita");
-
-const botaoBuscarReceita =
-    document.getElementById("buscar-receita");
-
-const listaReceitas =
-    document.getElementById("lista-receitas");
-
-
-// Pesquisa receitas utilizando a API TheMealDB
-function buscarReceitas() {
-
-    // Verifica se os elementos existem na página
-    if (!campoPesquisaReceita || !listaReceitas) {
-        return;
-    }
-
-    // Recupera o nome digitado pelo usuário
-    const pesquisa = campoPesquisaReceita.value.trim();
-
-    // Verifica se foi informado algum texto
-    if (pesquisa === "") {
-
-        listaReceitas.innerHTML =
-            "<p>Digite o nome de uma receita para pesquisar.</p>";
-
-        return;
-    }
-
-    // Mostra uma mensagem enquanto a API realiza a busca
-    listaReceitas.innerHTML =
-        "<p>Buscando receitas...</p>";
-
-    // Monta o endereço da API com o nome pesquisado
-    const enderecoAPI =
-        "https://www.themealdb.com/api/json/v1/1/search.php?s=" +
-        encodeURIComponent(pesquisa);
-
-    // Realiza a busca das receitas
-    fetch(enderecoAPI)
-
-        .then(function(resposta) {
-
-            // Verifica se a resposta foi recebida corretamente
-            if (!resposta.ok) {
-                throw new Error("Não foi possível buscar as receitas.");
-            }
-
-            return resposta.json();
-        })
-
-        .then(function(dados) {
-
-            // Recebe as receitas retornadas pela API
-            const receitas = dados.meals;
-
-            // Verifica se alguma receita foi encontrada
-            if (!receitas) {
-
-                listaReceitas.innerHTML =
-                    "<p>Nenhuma receita encontrada. Tente outro nome.</p>";
-
-                return;
-            }
-
-            // Usa map() para organizar as receitas em cartões
-            const cards = receitas.map(function(receita) {
-
-                // Limita a quantidade de instruções exibidas
-                const instrucoes =
-                    receita.strInstructions.substring(0, 250) + "...";
-
-                return `
-                    <div class="receita-card">
-
-                        <img
-                            src="${receita.strMealThumb}"
-                            alt="Imagem da receita ${receita.strMeal}"
-                            class="imagem-receita"
-                        >
-
-                        <h3>${receita.strMeal}</h3>
-
-                        <p>
-                            Categoria: ${receita.strCategory}
-                        </p>
-
-                        <p>
-                            Origem: ${receita.strArea}
-                        </p>
-
-                        <p>
-                            ${instrucoes}
-                        </p>
-
-                        ${receita.strSource ? `
-                            <a href="${receita.strSource}"
-                               target="_blank"
-                               rel="noopener noreferrer">
-                                Ver receita completa
-                            </a>
-                        ` : ""}
-
-                    </div>
-                `;
-            });
-
-            // Exibe os cartões de receitas na página
-            listaReceitas.innerHTML = cards.join("");
-        })
-
-        .catch(function(erro) {
-
-            // Mostra uma mensagem caso aconteça algum problema
-            console.error(erro);
-
-            listaReceitas.innerHTML =
-                "<p>Não foi possível carregar as receitas. Tente novamente.</p>";
-        });
-}
-
-
-// Ativa a pesquisa ao clicar no botão
-if (botaoBuscarReceita) {
-
-    botaoBuscarReceita.addEventListener("click", buscarReceitas);
-}
-
-
-// Permite pesquisar ao pressionar Enter
-if (campoPesquisaReceita) {
-
-    campoPesquisaReceita.addEventListener("keydown", function(event) {
-
-        if (event.key === "Enter") {
-
-            buscarReceitas();
         }
     });
 }
