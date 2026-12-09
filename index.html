@@ -1,24 +1,31 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
 
     <meta charset="UTF-8">
+
     <!-- Permite que a página se adapte a diferentes tamanhos de tela -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Nome que aparece na aba do navegador -->
     <title>Conecta Temperos</title>
 
-    <!-- Conecta o arquivo CSS, onde ficam os estilos do site -->
+    <!-- Importa a fonte Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Conecta o arquivo CSS -->
     <link rel="stylesheet" href="css/style.css">
+
 </head>
 
 <body>
 
-    <!-- Cabeçalho com o nome do projeto e os links de navegação -->
+    <!-- Cabeçalho com o nome do projeto, navegação e acessibilidade -->
     <header>
+
         <div class="logo">
             Conecta Temperos
         </div>
@@ -30,82 +37,398 @@
             <a href="favoritos.html">Favoritos</a>
             <a href="fornecedor.html">Seja fornecedor</a>
         </nav>
+
+        <!-- Recursos de acessibilidade -->
+        <div class="acessibilidade">
+
+            <button id="btn-tema" type="button" aria-label="Ativar modo escuro">
+                Modo escuro
+            </button>
+
+            <button id="diminuir-fonte" type="button" aria-label="Diminuir tamanho da fonte">
+                A−
+            </button>
+
+            <button id="aumentar-fonte" type="button" aria-label="Aumentar tamanho da fonte">
+                A+
+            </button>
+
+        </div>
+
     </header>
 
     <main>
 
-        <!-- Apresentação inicial -->
+        <!-- Apresentação principal da plataforma -->
         <section class="apresentacao">
-            <h1>Encontre os temperos que seu negócio precisa</h1>
 
-            <p>
-                Conectamos fornecedores de temperos a restaurantes,
-                bares, cafés e outros estabelecimentos.
-            </p>
+            <div class="conteudo-apresentacao">
 
-            <!-- Leva diretamente para o catálogo -->
-            <a href="catalogo.html">Conheça nosso catálogo</a>
+                <span class="subtitulo-apresentacao">
+                    CONECTANDO SABORES E NEGÓCIOS
+                </span>
+
+                <h1>
+                    Encontre os temperos que seu negócio precisa
+                </h1>
+
+                <p>
+                    Conectamos fornecedores de temperos a restaurantes,
+                    bares, cafés e outros estabelecimentos.
+                    Encontre produtos e conheça novas possibilidades
+                    para o seu negócio.
+                </p>
+
+                <!-- Botão de acesso ao catálogo -->
+                <a href="catalogo.html" class="botao-apresentacao">
+                    Conheça nosso catálogo
+                </a>
+
+            </div>
+
         </section>
 
         <!-- Explica de forma simples como o site funciona -->
         <section class="como-funciona">
-            <h2>Como funciona?</h2>
+
+            <div class="titulo-secao">
+                <span class="subtitulo-secao">SIMPLES E PRÁTICO</span>
+                <h2>Como funciona?</h2>
+                <p>
+                    Encontre produtos e conecte-se com fornecedores
+                    em poucos passos.
+                </p>
+            </div>
 
             <div class="etapas">
 
-                <!-- Primeira etapa: procurar os temperos disponíveis -->
+                <!-- Primeira etapa -->
                 <a href="catalogo.html" class="etapa">
+
+                    <span class="numero-etapa">01</span>
+
                     <h3>Encontre</h3>
-                    <p>Pesquise os temperos que seu estabelecimento precisa.</p>
+
+                    <p>
+                        Pesquise os temperos que seu estabelecimento precisa.
+                    </p>
+
                 </a>
 
-                <!-- Segunda etapa: conhecer os produtos e fornecedores -->
+                <!-- Segunda etapa -->
                 <a href="catalogo.html" class="etapa">
+
+                    <span class="numero-etapa">02</span>
+
                     <h3>Conheça</h3>
-                    <p>Consulte os produtos e conheça seus fornecedores.</p>
+
+                    <p>
+                        Consulte os produtos e conheça seus fornecedores.
+                    </p>
+
                 </a>
 
-                <!-- Terceira etapa: entrar em contato com o fornecedor -->
+                <!-- Terceira etapa -->
                 <a href="catalogo.html" class="etapa">
+
+                    <span class="numero-etapa">03</span>
+
                     <h3>Conecte-se</h3>
-                    <p>Entre em contato diretamente com o fornecedor.</p>
+
+                    <p>
+                        Entre em contato diretamente com o fornecedor.
+                    </p>
+
                 </a>
 
             </div>
+
         </section>
 
         <!-- Mostra alguns exemplos de temperos disponíveis -->
         <section class="destaques">
-            <h2>Temperos em destaque</h2>
+
+            <div class="titulo-secao">
+
+                <span class="subtitulo-secao">SABORES EM DESTAQUE</span>
+
+                <h2>Temperos em destaque</h2>
+
+                <p>
+                    Conheça alguns dos temperos que fazem parte
+                    do nosso catálogo.
+                </p>
+
+            </div>
 
             <div class="produtos">
 
                 <!-- Primeiro produto em destaque -->
-                <div class="produto">
-                    <!-- Imagem do produto e descrição para acessibilidade -->
-                    <img src="imagens/oregano.jpg" alt="Orégano seco">
+                <article class="produto">
+
+                    <figure>
+
+                        <img src="imagens/oregano.jpg" alt="Orégano seco">
+
+                        <figcaption>Ervas</figcaption>
+
+                    </figure>
+
                     <h3>Orégano</h3>
-                    <p>Tempero utilizado em diversos preparos culinários.</p>
-                </div>
+
+                    <p>
+                        Tempero utilizado em diversos preparos culinários.
+                    </p>
+
+                </article>
 
                 <!-- Segundo produto em destaque -->
-                <div class="produto">
-                    <img src="imagens/paprica.jpg" alt="Páprica doce em pó">
+                <article class="produto">
+
+                    <figure>
+
+                        <img src="imagens/paprica.jpg" alt="Páprica doce em pó">
+
+                        <figcaption>Especiarias</figcaption>
+
+                    </figure>
+
                     <h3>Páprica doce</h3>
-                    <p>Ideal para dar cor e sabor aos alimentos.</p>
-                </div>
+
+                    <p>
+                        Ideal para dar cor e sabor aos alimentos.
+                    </p>
+
+                </article>
 
                 <!-- Terceiro produto em destaque -->
-                <div class="produto">
-                    <img src="imagens/acafrao.jpg" alt="Açafrão-da-terra em pó">
+                <article class="produto">
+
+                    <figure>
+
+                        <img src="imagens/acafrao.jpg" alt="Açafrão-da-terra em pó">
+
+                        <figcaption>Especiarias</figcaption>
+
+                    </figure>
+
                     <h3>Açafrão-da-terra</h3>
-                    <p>Conhecido pela sua cor intensa e sabor característico.</p>
-                </div>
+
+                    <p>
+                        Conhecido pela sua cor intensa e sabor característico.
+                    </p>
+
+                </article>
 
             </div>
+
+            <!-- Link para visualizar todos os produtos -->
+            <div class="link-catalogo">
+
+                <a href="catalogo.html">
+                    Ver todos os produtos
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Receitas culinárias obtidas por meio de uma API -->
+        <section class="receitas">
+
+            <div class="titulo-secao">
+
+                <span class="subtitulo-secao">INSPIRE-SE NA COZINHA</span>
+
+                <h2>Receitas com temperos</h2>
+
+                <p>
+                    Descubra receitas e veja como utilizar diferentes
+                    temperos nos seus preparos culinários.
+                </p>
+
+            </div>
+
+            <!-- Campo para pesquisar receitas -->
+            <div class="pesquisa-receitas">
+
+                <label for="pesquisa-receita">
+                    Pesquisar receita:
+                </label>
+
+                <input
+                    type="text"
+                    id="pesquisa-receita"
+                    placeholder="Exemplo: chicken"
+                >
+
+                <button id="buscar-receita" type="button">
+                    Buscar receitas
+                </button>
+
+            </div>
+
+            <!-- Área onde o JavaScript exibirá as receitas -->
+            <div id="lista-receitas" aria-live="polite">
+
+                <p>Digite o nome de uma receita para pesquisar.</p>
+
+            </div>
+
+        </section>
+
+        <!-- Pesquisa de informações sobre temperos utilizando a API da Wikipedia -->
+        <section class="conheca-temperos">
+
+            <div class="titulo-secao">
+
+                <span class="subtitulo-secao">DESCUBRA NOVOS SABORES</span>
+
+                <h2>Conheça os temperos</h2>
+
+                <p>
+                    Pesquise um tempero e descubra informações sobre
+                    sua origem, características e utilização culinária.
+                </p>
+
+            </div>
+
+            <!-- Campo para pesquisar informações sobre temperos -->
+            <div class="pesquisa-temperos">
+
+                <label for="pesquisa-tempero">
+                    Pesquisar tempero:
+                </label>
+
+                <input
+                    type="text"
+                    id="pesquisa-tempero"
+                    placeholder="Exemplo: Orégano"
+                >
+
+                <button id="buscar-tempero" type="button">
+                    Pesquisar tempero
+                </button>
+
+            </div>
+
+            <!-- Área onde serão exibidas as informações da Wikipedia -->
+            <div id="resultado-tempero" aria-live="polite">
+
+                <p>
+                    Digite o nome de um tempero para conhecer
+                    suas características.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Perguntas frequentes utilizando outros elementos HTML -->
+        <section class="perguntas-frequentes">
+
+            <div class="titulo-secao">
+
+                <span class="subtitulo-secao">SAIBA MAIS</span>
+
+                <h2>Perguntas frequentes</h2>
+
+                <p>
+                    Tire suas dúvidas sobre o funcionamento da plataforma.
+                </p>
+
+            </div>
+
+            <div class="lista-perguntas">
+
+                <details>
+
+                    <summary>
+                        O que é o Conecta Temperos?
+                    </summary>
+
+                    <p>
+                        É uma plataforma que conecta fornecedores de temperos
+                        a estabelecimentos comerciais interessados em adquirir
+                        esses produtos.
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        Como posso encontrar temperos?
+                    </summary>
+
+                    <p>
+                        Acesse o catálogo para visualizar os produtos
+                        disponíveis e pesquisar por categorias.
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        Como posso me tornar um fornecedor?
+                    </summary>
+
+                    <p>
+                        Acesse a página Seja fornecedor e preencha
+                        o formulário de cadastro com suas informações.
+                    </p>
+
+                </details>
+
+            </div>
+
         </section>
 
     </main>
 
+    <!-- Rodapé com informações da plataforma -->
+    <footer class="rodape">
+
+        <div class="conteudo-rodape">
+
+            <div class="informacoes-rodape">
+
+                <h2>Conecta Temperos</h2>
+
+                <p>
+                    Conectando fornecedores e estabelecimentos
+                    por meio dos sabores.
+                </p>
+
+            </div>
+
+            <div class="links-rodape">
+
+                <h3>Navegação</h3>
+
+                <a href="index.html">Início</a>
+                <a href="catalogo.html">Catálogo</a>
+                <a href="favoritos.html">Favoritos</a>
+                <a href="fornecedor.html">Seja fornecedor</a>
+
+            </div>
+
+        </div>
+
+        <div class="direitos-rodape">
+
+            <p>
+                Conecta Temperos - Projeto acadêmico
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- Conecta o arquivo JavaScript responsável pelas funcionalidades -->
+    <script src="js/script.js"></script>
+
 </body>
+
 </html>
