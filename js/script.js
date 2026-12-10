@@ -622,7 +622,7 @@ if (formularioProduto) {
 }
 
 
-// ACESSIBILIDADE - CONECTA TEMPEROS
+// ACESSIBILIDADE
 
 
 
