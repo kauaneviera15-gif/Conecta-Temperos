@@ -622,9 +622,8 @@ if (formularioProduto) {
 }
 
 
-// ==========================================
 // ACESSIBILIDADE - CONECTA TEMPEROS
-// ==========================================
+
 
 
 // MODO ESCURO
