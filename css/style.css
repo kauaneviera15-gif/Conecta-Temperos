@@ -1,7 +1,11 @@
-
 /* Define a aparência básica de todas as páginas */
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
+    width: 100%;
     font-family: 'Roboto', sans-serif;
     background-color: #F5F3EC;
     color: #454D43;
@@ -21,13 +25,20 @@ header {
     gap: 15px;
 }
 
-/* Destaca o nome Conecta Temperos */
+/* Ajusta o espaço do logo no cabeçalho */
 .logo {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: white;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
 }
 
+/* Define o tamanho da imagem do logo */
+.logo img {
+    width: 185px;
+    height: 80px;
+    object-fit: contain;
+    display: block;
+}
 /* Define a aparência dos links do menu */
 nav {
     display: flex;
@@ -46,6 +57,24 @@ nav a {
 nav a:hover {
     text-decoration: underline;
 }
+
+/* MENU HAMBÚRGUER */
+
+/* Esconde o botão em telas maiores */
+#btn-menu {
+    display: none;
+    background-color: transparent;
+    color: white;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* Esconde o menu quando estiver fechado */
+#menu-principal.menu-aberto {
+    display: flex;
+}
+
 
 
 /* PÁGINA INICIAL */
@@ -314,7 +343,7 @@ nav a:hover {
 }
 
 
-/* BOTÕES DOS PRODUTOS */
+/* Botões dos produtos */
 
 /* Aplica o mesmo estilo aos botões do catálogo, favoritos e detalhes */
 #lista-produtos .produto button,
@@ -690,10 +719,7 @@ body.tema-escuro textarea:focus-visible {
 }
 
 
-/* =========================================================
-   MELHORIAS VISUAIS DA PÁGINA INICIAL - CONECTA TEMPEROS
-   Mantém a paleta original verde e bege
-   ========================================================= */
+/* Melhorias visuais da pág iniciaç  */
 
 /* Apresentação principal com mais destaque */
 .apresentacao {
@@ -1016,9 +1042,7 @@ body.tema-escuro .rodape {
     }
 }
 
-/* ==========================================
-   API DA WIKIPEDIA - CONHEÇA OS TEMPEROS
-   ========================================== */
+/* API da WIKIPEDIA - CONHEÇA OS TEMPEROS*/
 
 /* Organiza a seção de pesquisa de temperos */
 .conheca-temperos {
@@ -1156,4 +1180,49 @@ body.tema-escuro .pesquisa-temperos input {
     .pesquisa-temperos button {
         width: auto;
     }
+}
+
+
+/* MENU EM TELAS PEQUENAS */
+@media (max-width: 767px) {
+
+    header {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    #btn-menu {
+        display: block;
+    }
+
+    #menu-principal {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #menu-principal.menu-aberto {
+        display: flex;
+    }
+
+    .acessibilidade {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* Mensagem de confirmação do cadastro */
+.mensagem-sucesso {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    color: #454D43;
+    background-color: #E5EBDD;
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 500;
+    margin: 15px 0;
 }
