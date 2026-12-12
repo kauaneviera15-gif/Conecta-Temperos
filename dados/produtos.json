@@ -1,3 +1,4 @@
+
 [
     {
         "nome": "Orégano",
@@ -22,5 +23,61 @@
         "categoria": "ervas",
         "preco": 12.00,
         "imagem": "imagens/alecrim.jpg"
+    },
+    {
+        "nome": "Canela",
+        "categoria": "especiarias",
+        "preco": 23.00,
+        "imagem": "imagens/canela.jpg"
+    },
+    {
+        "nome": "Cominho",
+        "categoria": "especiarias",
+        "preco": 11.00,
+        "imagem": "imagens/cominho.jpg"
+    },
+    {
+        "nome": "Cúrcuma",
+        "categoria": "especiarias",
+        "preco": 12.00,
+        "imagem": "imagens/curcuma.jpg"
+    },
+    {
+        "nome": "Manjericão",
+        "categoria": "ervas",
+        "preco": 25.00,
+        "imagem": "imagens/manjericao.jpg"
+    },
+    {
+        "nome": "Pimenta-calabresa",
+        "categoria": "pimentas",
+        "preco": 12.50,
+        "imagem": "imagens/pementaC.jpg"
+    },
+    {
+        "nome": "Noz-moscada",
+        "categoria": "especiarias",
+        "preco": 80.00,
+        "imagem": "imagens/NozMoscada.jpg"
     }
+,
+{
+    "nome": "Lemon pepper",
+    "categoria": "temperos e misturas",
+    "preco": 28.00,
+    "imagem": "imagens/LemonPepper.jpg"
+},
+{
+    "nome": "Alho em pó",
+    "categoria": "temperos e misturas",
+    "preco": 35.00,
+    "imagem": "imagens/alhoPo.jpg"
+},
+{
+    "nome": "Chimichurri",
+    "categoria": "temperos e misturas",
+    "preco": 30.00,
+    "imagem": "imagens/chimichurri.jpg"
+}
+
 ]
