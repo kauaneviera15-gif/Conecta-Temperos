@@ -24,15 +24,23 @@
 
 <body>
 
-    <!-- Cabeçalho com o nome do projeto, navegação e acessibilidade -->
+    <!-- Cabeçalho com o logo, navegação e acessibilidade -->
     <header>
 
-        <div class="logo">
-            Conecta Temperos
-        </div>
+        <a href="index.html" class="logo">
+            <img src="imagens/logo-conecta.png" alt="Logo Conecta Temperos">
+        </a>
+
+        <!-- Botão do menu hambúrguer -->
+        <button id="btn-menu" type="button"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="menu-principal">
+            ☰
+        </button>
 
         <!-- Menu de navegação do site -->
-        <nav>
+        <nav id="menu-principal">
             <a href="index.html">Início</a>
             <a href="catalogo.html">Catálogo</a>
             <a href="favoritos.html">Favoritos</a>
@@ -44,7 +52,7 @@
 
             <!-- Botão para ativar ou desativar o modo escuro -->
             <button id="btn-tema" type="button" aria-label="Ativar modo escuro">
-                 Modo escuro
+                Modo escuro
             </button>
 
             <!-- Botão para diminuir o tamanho da fonte -->
@@ -86,11 +94,11 @@
             <!-- Opções para mostrar produtos de uma categoria específica -->
             <select id="filtro-categoria" aria-label="Filtrar por categoria">
 
+                <option value="todos">Todos</option>
                 <option value="ervas">Ervas</option>
                 <option value="especiarias">Especiarias</option>
                 <option value="pimentas">Pimentas</option>
-                <option value="misturas">Misturas</option>
-                <option value="temperos">Temperos</option>
+                <option value="temperos e misturas">Temperos e misturas</option>
 
             </select>
 
@@ -104,6 +112,45 @@
         </section>
 
     </main>
+
+    <!-- Rodapé com informações da plataforma -->
+    <footer class="rodape">
+
+        <div class="conteudo-rodape">
+
+            <div class="informacoes-rodape">
+
+                <h2>Conecta Temperos</h2>
+
+                <p>
+                    Conectando fornecedores e estabelecimentos
+                    por meio dos sabores.
+                </p>
+
+            </div>
+
+            <div class="links-rodape">
+
+                <h3>Navegação</h3>
+
+                <a href="index.html">Início</a>
+                <a href="catalogo.html">Catálogo</a>
+                <a href="favoritos.html">Favoritos</a>
+                <a href="fornecedor.html">Seja fornecedor</a>
+
+            </div>
+
+        </div>
+
+        <div class="direitos-rodape">
+
+            <p>
+                Conecta Temperos - Projeto acadêmico
+            </p>
+
+        </div>
+
+    </footer>
 
     <!-- Conecta o JavaScript responsável pelas funcionalidades do site -->
     <script src="js/script.js"></script>
