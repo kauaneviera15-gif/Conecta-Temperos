@@ -34,8 +34,9 @@ header {
 
 /* Define o tamanho da imagem do logo */
 .logo img {
-    width: 150px;
-    height: 65px;
+    width: 150px !important;
+    height: 65px !important;
+    max-width: 150px;
     object-fit: contain;
     display: block;
 }
