@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -25,15 +24,23 @@
 
 <body>
 
-    <!-- Cabeçalho com o nome do projeto, navegação e acessibilidade -->
+    <!-- Cabeçalho com o logo, navegação e acessibilidade -->
     <header>
 
-        <div class="logo">
-            Conecta Temperos
-        </div>
+        <a href="index.html" class="logo">
+            <img src="imagens/logo-conecta.png" alt="Logo Conecta Temperos">
+        </a>
+
+        <!-- Botão do menu hambúrguer -->
+        <button id="btn-menu" type="button"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="menu-principal">
+            ☰
+        </button>
 
         <!-- Links que permitem acessar as outras páginas do site -->
-        <nav>
+        <nav id="menu-principal">
             <a href="index.html">Início</a>
             <a href="catalogo.html">Catálogo</a>
             <a href="favoritos.html">Favoritos</a>
