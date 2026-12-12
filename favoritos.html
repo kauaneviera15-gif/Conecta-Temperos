@@ -24,15 +24,23 @@
 
 <body>
 
-    <!-- Cabeçalho com o nome do site, navegação e acessibilidade -->
+    <!-- Cabeçalho com o logo, navegação e acessibilidade -->
     <header>
 
-        <div class="logo">
-            Conecta Temperos
-        </div>
+        <a href="index.html" class="logo">
+            <img src="imagens/logo-conecta.png" alt="Logo Conecta Temperos">
+        </a>
+
+        <!-- Botão do menu hambúrguer -->
+        <button id="btn-menu" type="button"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="menu-principal">
+            ☰
+        </button>
 
         <!-- Menu para acessar as outras páginas do site -->
-        <nav aria-label="Menu principal">
+        <nav id="menu-principal" aria-label="Menu principal">
             <a href="index.html">Início</a>
             <a href="catalogo.html">Catálogo</a>
             <a href="favoritos.html">Favoritos</a>
@@ -44,7 +52,7 @@
 
             <!-- Botão para ativar ou desativar o modo escuro -->
             <button id="btn-tema" type="button" aria-label="Ativar modo escuro">
-                 Modo escuro
+                Modo escuro
             </button>
 
             <!-- Botão para diminuir o tamanho da fonte -->
@@ -80,6 +88,45 @@
         </section>
 
     </main>
+
+    <!-- Rodapé com informações da plataforma -->
+    <footer class="rodape">
+
+        <div class="conteudo-rodape">
+
+            <div class="informacoes-rodape">
+
+                <h2>Conecta Temperos</h2>
+
+                <p>
+                    Conectando fornecedores e estabelecimentos
+                    por meio dos sabores.
+                </p>
+
+            </div>
+
+            <div class="links-rodape">
+
+                <h3>Navegação</h3>
+
+                <a href="index.html">Início</a>
+                <a href="catalogo.html">Catálogo</a>
+                <a href="favoritos.html">Favoritos</a>
+                <a href="fornecedor.html">Seja fornecedor</a>
+
+            </div>
+
+        </div>
+
+        <div class="direitos-rodape">
+
+            <p>
+                Conecta Temperos - Projeto acadêmico
+            </p>
+
+        </div>
+
+    </footer>
 
     <!-- Arquivo JavaScript que carrega e organiza a lista de favoritos -->
     <script src="js/script.js"></script>
