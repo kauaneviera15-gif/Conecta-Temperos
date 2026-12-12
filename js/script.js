@@ -75,6 +75,10 @@ function adicionarFavorito(nome) {
 // Cria os cards dos produtos para mostrar no catálogo
 function mostrarProdutos(lista) {
 
+    if (!listaProdutos) {
+        return;
+    }
+
     listaProdutos.innerHTML = "";
 
     if (lista.length === 0) {
@@ -127,13 +131,15 @@ function mostrarProdutos(lista) {
 function mostrarProdutosFiltrados() {
 
     const pesquisa = campoPesquisa.value.toLowerCase();
-    const categoria = filtroCategoria.value;
+    const categoria = filtroCategoria.value.toLowerCase();
 
     // O filter() deixa somente os produtos correspondentes
     const produtosFiltrados = produtos.filter(function(produto) {
 
         return produto.nome.toLowerCase().includes(pesquisa) &&
-            (categoria === "" || produto.categoria === categoria);
+            (categoria === "" || categoria === "todos" ||
+            produto.categoria.toLowerCase() === categoria);
+
     });
 
     mostrarProdutos(produtosFiltrados);
@@ -175,6 +181,10 @@ function mostrarResumoCatalogo(lista) {
 
 // Mostra somente os produtos marcados como favoritos
 function mostrarFavoritos() {
+
+    if (!listaFavoritos) {
+        return;
+    }
 
     listaFavoritos.innerHTML = "";
 
@@ -427,9 +437,15 @@ fetch("dados/produtos.json")
 
 // CADASTRO DO FORNECEDOR
 
-// Identifica o formulário de cadastro do fornecedor
+// Identifica os formulários e os espaços das mensagens
 const formularioFornecedor = document.getElementById("form-fornecedor");
+const formularioProduto = document.getElementById("form-produto-fornecedor");
 
+const mensagemFornecedor = document.getElementById("mensagem-fornecedor");
+const mensagemProduto = document.getElementById("mensagem-produto");
+
+
+// Primeira parte: cadastro dos dados do fornecedor
 if (formularioFornecedor) {
 
     formularioFornecedor.addEventListener("submit", function(event) {
@@ -441,36 +457,34 @@ if (formularioFornecedor) {
         const cidade = document.getElementById("cidade").value;
         const whatsapp = document.getElementById("whatsapp-fornecedor").value;
 
+        mensagemFornecedor.textContent = "";
+
         // Valida os campos do fornecedor
         if (!textoValido(nome)) {
-            alert("Informe seu nome.");
+            mensagemFornecedor.textContent = "Informe seu nome.";
             return;
         }
 
         if (!textoValido(empresa)) {
-            alert("Informe o nome da empresa.");
+            mensagemFornecedor.textContent = "Informe o nome da empresa.";
             return;
         }
 
         if (!textoValido(cidade)) {
-            alert("Informe sua cidade.");
+            mensagemFornecedor.textContent = "Informe sua cidade.";
             return;
         }
 
         if (!whatsappValido(whatsapp)) {
-            alert("Informe um WhatsApp válido com 11 dígitos, incluindo o DDD.");
+            mensagemFornecedor.textContent = "Informe um WhatsApp válido com 11 dígitos, incluindo o DDD.";
             return;
         }
 
         // Organiza as informações preenchidas em um objeto
         const fornecedor = {
-
             nome: nome.trim(),
-
             empresa: empresa.trim(),
-
             cidade: cidade.trim(),
-
             whatsapp: whatsapp.replace(/\D/g, "")
         };
 
@@ -479,16 +493,25 @@ if (formularioFornecedor) {
             // Salva os dados do fornecedor no navegador
             localStorage.setItem("fornecedor", JSON.stringify(fornecedor));
 
-            // Depois do cadastro, libera a parte de adicionar produtos
+            // Esconde a primeira parte do cadastro
             document.getElementById("cadastro-fornecedor").style.display = "none";
 
+            // Mostra a segunda parte do cadastro
             document.getElementById("cadastro-produtos").style.display = "block";
 
-            alert("Fornecedor cadastrado! Agora adicione seus temperos.");
+            // Exibe a mensagem de sucesso
+            mensagemProduto.textContent = "Fornecedor cadastrado com sucesso! Agora você pode adicionar seus temperos.";
+
+            // Leva a página até a área de cadastro dos temperos
+            document.getElementById("cadastro-produtos").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
 
         } catch (erro) {
 
-            alert("Não foi possível salvar os dados do fornecedor.");
+            // Mostra uma mensagem caso não seja possível salvar
+            mensagemFornecedor.textContent = "Não foi possível salvar os dados do fornecedor.";
 
             console.error(erro);
         }
@@ -497,9 +520,6 @@ if (formularioFornecedor) {
 
 
 // CADASTRO DE PRODUTOS PELO FORNECEDOR
-
-// Identifica o formulário usado para cadastrar novos temperos
-const formularioProduto = document.getElementById("form-produto-fornecedor");
 
 if (formularioProduto) {
 
@@ -512,24 +532,26 @@ if (formularioProduto) {
         const descricao = document.getElementById("descricao-tempero").value;
         const preco = Number(document.getElementById("preco-tempero").value);
 
+        mensagemProduto.textContent = "";
+
         // Valida os campos do tempero
         if (!textoValido(nome)) {
-            alert("Informe o nome do tempero.");
+            mensagemProduto.textContent = "Informe o nome do tempero.";
             return;
         }
 
         if (!textoValido(categoria)) {
-            alert("Selecione uma categoria.");
+            mensagemProduto.textContent = "Selecione uma categoria.";
             return;
         }
 
         if (!textoValido(descricao)) {
-            alert("Informe a descrição do tempero.");
+            mensagemProduto.textContent = "Informe a descrição do tempero.";
             return;
         }
 
         if (!Number.isFinite(preco) || preco <= 0) {
-            alert("Informe um preço válido maior que zero.");
+            mensagemProduto.textContent = "Informe um preço válido maior que zero.";
             return;
         }
 
@@ -540,15 +562,10 @@ if (formularioProduto) {
         function salvarProduto(imagem) {
 
             const novoProduto = {
-
                 nome: nome.trim(),
-
                 categoria: categoria,
-
                 descricao: descricao.trim(),
-
                 preco: preco,
-
                 imagem: imagem
             };
 
@@ -567,13 +584,20 @@ if (formularioProduto) {
                     JSON.stringify(produtosFornecedor)
                 );
 
-                alert("Tempero cadastrado com sucesso!");
+                // Mostra a mensagem de sucesso
+                mensagemProduto.textContent = "Tempero cadastrado com sucesso! Você pode adicionar outro tempero.";
 
+                mensagemProduto.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+                // Limpa os campos do formulário
                 formularioProduto.reset();
 
             } catch (erro) {
 
-                alert("Não foi possível salvar o tempero. Tente uma imagem menor.");
+                mensagemProduto.textContent = "Não foi possível salvar o tempero. Tente uma imagem menor.";
 
                 console.error(erro);
             }
@@ -584,17 +608,13 @@ if (formularioProduto) {
 
             // Verifica se o arquivo é uma imagem
             if (!arquivo.type.startsWith("image/")) {
-
-                alert("Selecione um arquivo de imagem válido.");
-
+                mensagemProduto.textContent = "Selecione um arquivo de imagem válido.";
                 return;
             }
 
             // Limita o tamanho da imagem a 500 KB
             if (arquivo.size > 500 * 1024) {
-
-                alert("Escolha uma imagem de até 500 KB.");
-
+                mensagemProduto.textContent = "Escolha uma imagem de até 500 KB.";
                 return;
             }
 
@@ -602,13 +622,11 @@ if (formularioProduto) {
             const leitor = new FileReader();
 
             leitor.onload = function() {
-
                 salvarProduto(leitor.result);
             };
 
             leitor.onerror = function() {
-
-                alert("Não foi possível carregar a imagem.");
+                mensagemProduto.textContent = "Não foi possível carregar a imagem.";
             };
 
             leitor.readAsDataURL(arquivo);
@@ -623,7 +641,6 @@ if (formularioProduto) {
 
 
 // ACESSIBILIDADE
-
 
 
 // MODO ESCURO
@@ -702,7 +719,6 @@ if (botaoTema) {
 
 
 // AUMENTAR E DIMINUIR TAMANHO DA FONTE
-
 
 // Identifica os botões de alteração do tamanho da fonte
 const botaoAumentarFonte =
@@ -788,7 +804,6 @@ if (botaoDiminuirFonte) {
 
 
 // API DA WIKIPEDIA - CONHEÇA OS TEMPEROS
-
 
 // Identifica os elementos da pesquisa de temperos
 const campoPesquisaTempero =
@@ -923,4 +938,32 @@ if (campoPesquisaTempero) {
             buscarTempero();
         }
     });
+}
+
+
+// MENU HAMBÚRGUER
+
+// Identifica o botão e o menu de navegação
+const btnMenu = document.getElementById("btn-menu");
+const menuPrincipal = document.getElementById("menu-principal");
+
+// Verifica se os elementos existem na página
+if (btnMenu && menuPrincipal) {
+
+    btnMenu.addEventListener("click", function() {
+
+        // Abre ou fecha o menu
+        const menuAberto = menuPrincipal.classList.toggle("menu-aberto");
+
+        // Atualiza a informação de acessibilidade
+        btnMenu.setAttribute("aria-expanded", menuAberto);
+
+        if (menuAberto) {
+            btnMenu.setAttribute("aria-label", "Fechar menu");
+        } else {
+            btnMenu.setAttribute("aria-label", "Abrir menu");
+        }
+
+    });
+
 }
